@@ -112,3 +112,17 @@ document.addEventListener("keydown", (event) => {
     closeMenu();
   }
 });
+
+/// faq //
+
+document.querySelectorAll(".faq__question").forEach((question) => {
+  const header = question.querySelector(".faq__question-header");
+  if (!header) return;
+
+  header.setAttribute("aria-expanded", "false");
+
+  header.addEventListener("click", () => {
+    const isOpen = question.classList.toggle("is-open");
+    header.setAttribute("aria-expanded", String(isOpen));
+  });
+});

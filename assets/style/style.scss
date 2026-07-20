@@ -2199,14 +2199,38 @@ html {
     }
 
     &-text {
-      margin-top: 24px;
       max-width: 1100px;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      margin-top: 0;
       font-size: 18px;
       line-height: 1.7;
       color: var(--color-text-soft);
+      transition:
+        max-height 0.35s ease,
+        opacity 0.3s ease,
+        margin-top 0.3s ease;
     }
 
-    &:hover {
+    &.is-open {
+      .faq__question-text {
+        max-height: 500px;
+        opacity: 1;
+        margin-top: 24px;
+      }
+
+      .faq__question-plus {
+        transform: rotate(45deg);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.12),
+          inset 0 -12px 24px rgba(0, 0, 0, 0.22),
+          0 14px 34px rgba(0, 0, 0, 0.28),
+          0 0 36px rgba(141, 171, 249, 0.22);
+      }
+    }
+
+    &:hover:not(.is-open) {
       .faq__question-plus {
         transform: rotate(90deg);
         box-shadow:
@@ -3202,5 +3226,307 @@ html {
 // =============================================================================
 // АДАПТИВ: СТРАНИЦЫ УСЛУГ
 // =============================================================================
-// Пока используются общие адаптивы header/footer из блока выше.
-// При необходимости добавить media-запросы для .service-hero, .package и т.д.
+
+@media (max-width: 976px) {
+  .service-hero {
+    &__container {
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    &__left,
+    &__right {
+      width: 100%;
+    }
+  }
+
+  .absolut {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .whom {
+    &__list {
+      gap: 16px;
+    }
+  }
+
+  .package {
+    &__list {
+      flex-direction: column;
+      align-items: center;
+      row-gap: 16px;
+    }
+
+    &__card {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+
+  .choice {
+    &__card {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+
+  .difference {
+    &__card {
+      max-width: 100%;
+    }
+  }
+
+  .job {
+    &__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    &__item:nth-child(4n)::after,
+    &__item:nth-child(4n)::before {
+      display: none;
+    }
+  }
+
+  .faq {
+    &__items {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    &__item {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 775px) {
+  .service-hero {
+    padding: 40px 0;
+
+    &__container {
+      padding-top: 20px;
+    }
+
+    &__title {
+      font-size: 34px;
+    }
+
+    &__description {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    &__connect {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    &__telegram-btn,
+    &__btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .absolut {
+    &__blocks {
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 10px;
+    }
+
+    &__text {
+      font-size: 22px;
+    }
+
+    &__subtitle {
+      font-size: 16px;
+    }
+  }
+
+  .whom {
+    &__card {
+      max-width: 100%;
+    }
+  }
+
+  .package {
+    &__card {
+      flex-direction: column;
+      align-items: flex-start;
+      column-gap: 0;
+      gap: 12px;
+      padding: 20px;
+    }
+  }
+
+  .choice {
+    &__list {
+      gap: 16px;
+    }
+
+    &__card {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+
+  .difference {
+    &__wrap {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &__card {
+      &-elementor {
+        padding: 24px 20px;
+      }
+
+      &-text {
+        font-size: 28px;
+      }
+    }
+  }
+
+  .job {
+    &__title {
+      font-size: 30px;
+    }
+
+    &__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding-left: 10px;
+    }
+
+    &__item:nth-child(2n)::after,
+    &__item:nth-child(2n)::before {
+      display: none;
+    }
+
+    &__item:not(:last-child)::after {
+      top: 18px;
+      left: 48px;
+    }
+
+    &__item:not(:last-child)::before {
+      top: 13px;
+      right: -12px;
+      width: 10px;
+      height: 10px;
+    }
+
+    &__number {
+      width: 36px;
+      height: 36px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    &__item-title {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    &__item-text {
+      max-width: none;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+  }
+
+  .necessary {
+    &__block {
+      flex-direction: column;
+      padding: 24px 20px;
+    }
+
+    &__right {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
+  }
+
+  .faq {
+    &__container {
+      padding: 40px 0;
+    }
+
+    &__title {
+      font-size: 30px;
+      margin-bottom: 28px;
+    }
+
+    &__items {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    &__question {
+      padding: 20px 18px;
+
+      &-title {
+        font-size: 18px;
+      }
+
+      &-plus {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+      }
+    }
+  }
+}
+
+@media (max-width: 530px) {
+  .service-hero {
+    &__title {
+      font-size: 28px;
+      letter-spacing: -0.03em;
+    }
+
+    &__description {
+      font-size: 15px;
+    }
+  }
+
+  .absolut {
+    &__text {
+      font-size: 18px;
+    }
+
+    &__variants {
+      padding: 12px 14px;
+    }
+  }
+
+  .whom,
+  .package,
+  .choice,
+  .difference,
+  .job,
+  .faq,
+  .necessary {
+    &__title {
+      font-size: 26px;
+    }
+  }
+
+  .faq {
+    &__question {
+      padding: 16px 14px;
+
+      &-title {
+        font-size: 16px;
+      }
+
+      &.is-open .faq__question-text {
+        font-size: 14px;
+      }
+    }
+  }
+}
