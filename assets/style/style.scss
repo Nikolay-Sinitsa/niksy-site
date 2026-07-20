@@ -342,9 +342,10 @@ html {
     margin-bottom: 5px;
   }
   &__list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-    gap: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
   }
   &__block {
     display: flex;
@@ -379,9 +380,8 @@ html {
     border-radius: 25px;
     position: relative;
     z-index: 0;
-    width: 100%;
-    max-width: none;
-    padding: 32px 18px;
+    max-width: 480px;
+    padding: 40px 20px;
     background-color: #0c0f17;
     &-icon {
       width: 56px;
@@ -417,7 +417,6 @@ html {
       }
     }
     &--custom {
-      grid-column: 1 / -1;
       max-width: 1484px;
       width: 100%;
       display: flex;
@@ -437,7 +436,7 @@ html {
       margin-bottom: 10px;
     }
     &-description {
-      min-height: 0;
+      min-height: 108px;
       font-size: 16px;
       font-weight: 400;
       line-height: 1.5;
@@ -503,9 +502,10 @@ html {
     }
   }
   &__list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-    gap: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
     margin-bottom: 60px;
   }
   &__card {
@@ -513,9 +513,9 @@ html {
     border-radius: 25px;
     position: relative;
     z-index: 0;
+    max-width: 480px;
     width: 100%;
-    max-width: none;
-    padding: 32px 16px 32px 22px;
+    padding: 40px 20px 40px 35px;
     background-color: #001c1c;
     &-absolute {
       background: #7e51ff;
@@ -2317,8 +2317,8 @@ html {
 
 @media (max-width: 1560px) {
   .prices {
-    &__list {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+    &__card {
+      max-width: 400px;
     }
   }
 }
@@ -2350,21 +2350,18 @@ html {
 }
 
 @media (max-width: 1290px) {
-  .services {
-    &__list {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-    }
-  }
-
   .prices {
-    &__list {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+    &__card {
+      max-width: 350px;
     }
   }
 }
 
 @media (max-width: 1140px) {
   .prices {
+    &__card {
+      max-width: 416px;
+    }
     &__options {
       &-card {
         max-width: 865px;
@@ -2538,18 +2535,17 @@ html {
 
 @media (max-width: 980px) {
   .services {
-    &__list {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+    &__card {
+      max-width: 600px;
     }
   }
 }
 
 @media (max-width: 900px) {
   .prices {
-    &__list {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+    &__card {
+      max-width: 355px;
     }
-
     &__options {
       &-card {
         max-width: 749px;
@@ -2617,118 +2613,53 @@ html {
       padding: 40px 0;
     }
 
-    &__list {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr));
-      gap: 12px;
-    }
-
     &__card {
-      padding: 18px 12px;
-
-      &-icon {
-        width: 44px;
-        height: 44px;
-        margin-bottom: 14px;
-
-        svg {
-          width: 32px;
-          height: 32px;
-        }
-      }
-
-      &-title {
-        font-size: 17px;
-        margin-bottom: 8px;
-      }
-
-      &-description {
-        font-size: 13px;
-        line-height: 1.45;
-        margin-bottom: 14px;
-      }
+      max-width: 100%;
+      width: 100%;
+      padding: 28px 18px;
 
       &-btn {
-        padding: 12px 14px;
+        padding: 16px 24px;
         max-width: 100%;
         width: 100%;
-        font-size: 13px;
       }
 
       &--custom {
-        padding: 18px 14px;
-      }
-    }
-
-    &__block {
-      gap: 8px;
-    }
-
-    &__tech {
-      column-gap: 6px;
-
-      &-icon svg {
-        width: 22px;
-        height: 22px;
-      }
-
-      &-icon--woo svg {
-        width: 72px;
-        height: 34px;
+        padding: 24px 18px;
       }
     }
   }
 
   .prices {
-    &__list {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr));
-      gap: 12px;
-    }
-
     &__card {
-      padding: 22px 12px 22px 16px;
+      max-width: 100%;
+      padding: 32px 20px 32px 24px;
 
       &-absolute {
-        right: 12px;
-        top: -12px;
-        font-size: 12px;
-        padding: 5px 8px;
-      }
-
-      &-title {
-        font-size: 17px;
-        margin-bottom: 12px;
+        right: 20px;
+        top: -14px;
+        font-size: 14px;
       }
 
       &-price {
-        font-size: 28px;
-      }
-
-      &-wrap {
-        gap: 8px;
-        margin-bottom: 8px;
-      }
-
-      &-icon svg {
-        width: 20px;
-        height: 20px;
+        font-size: 36px;
       }
 
       &-btn {
         width: 100%;
-        padding: 10px 14px;
-        font-size: 13px;
+        padding: 14px 24px;
       }
     }
 
     &__options {
       &-card {
         max-width: 100%;
-        padding: 24px 16px;
+        padding: 32px 20px;
       }
 
       &-btn {
         width: 100%;
-        padding: 12px 14px;
+        padding: 14px 24px;
       }
     }
   }
@@ -2851,33 +2782,10 @@ html {
 
 @media (max-width: 660px) {
   .services {
-    &__list {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+    &__card {
+      max-width: 500px;
     }
   }
-
-  .work {
-    &__list {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      padding-left: 6px;
-    }
-
-    &__number {
-      width: 34px;
-      height: 34px;
-      font-size: 13px;
-    }
-
-    &__item-title {
-      font-size: 13px;
-    }
-
-    &__item-text {
-      font-size: 11px;
-    }
-  }
-
   .about {
     &__form {
       &-select {
@@ -2893,23 +2801,11 @@ html {
 }
 
 @media (max-width: 560px) {
-  .services {
-    &__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .prices {
-    &__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   .work {
     &__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px 10px;
-      padding-left: 4px;
+      padding-left: 0;
     }
 
     &__item:nth-child(2n)::after,
@@ -2925,6 +2821,20 @@ html {
     &__item:not(:last-child)::before {
       top: 11px;
       right: -10px;
+    }
+
+    &__number {
+      width: 34px;
+      height: 34px;
+      font-size: 13px;
+    }
+
+    &__item-title {
+      font-size: 13px;
+    }
+
+    &__item-text {
+      font-size: 11px;
     }
   }
 }
@@ -2972,24 +2882,14 @@ html {
       font-size: 16px;
     }
 
-    &__list {
-      gap: 10px;
-    }
-
     &__card {
-      padding: 16px 10px;
-
       &-wrap {
         flex-direction: column;
         gap: 8px;
       }
 
       &-title {
-        font-size: 15px;
-      }
-
-      &-description {
-        font-size: 12px;
+        font-size: 20px;
       }
     }
   }
@@ -3001,18 +2901,6 @@ html {
 
     &__description {
       font-size: 16px;
-    }
-
-    &__card {
-      padding: 18px 10px 18px 14px;
-
-      &-title {
-        font-size: 15px;
-      }
-
-      &-price {
-        font-size: 24px;
-      }
     }
   }
 
