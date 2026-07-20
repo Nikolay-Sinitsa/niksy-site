@@ -1749,13 +1749,26 @@ html {
   transition: transform 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 .faq__question-text {
-  margin-top: 24px;
   max-width: 1100px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: 0;
   font-size: 18px;
   line-height: 1.7;
   color: var(--color-text-soft);
+  transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
 }
-.faq__question:hover .faq__question-plus {
+.faq__question.is-open .faq__question-text {
+  max-height: 500px;
+  opacity: 1;
+  margin-top: 24px;
+}
+.faq__question.is-open .faq__question-plus {
+  transform: rotate(45deg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -12px 24px rgba(0, 0, 0, 0.22), 0 14px 34px rgba(0, 0, 0, 0.28), 0 0 36px rgba(141, 171, 249, 0.22);
+}
+.faq__question:hover:not(.is-open) .faq__question-plus {
   transform: rotate(90deg);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -12px 24px rgba(0, 0, 0, 0.22), 0 14px 34px rgba(0, 0, 0, 0.28), 0 0 36px rgba(141, 171, 249, 0.22);
 }
@@ -2504,6 +2517,13 @@ html {
   .service-hero__left, .service-hero__right {
     width: 100%;
   }
+  .absolut {
+    width: 100%;
+    max-width: 100%;
+  }
+  .whom__list {
+    gap: 16px;
+  }
   .package__list {
     flex-direction: column;
     align-items: center;
@@ -2511,6 +2531,27 @@ html {
   }
   .package__card {
     max-width: 100%;
+    width: 100%;
+  }
+  .choice__card {
+    max-width: 100%;
+    width: 100%;
+  }
+  .difference__card {
+    max-width: 100%;
+  }
+  .job__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .job__item:nth-child(4n)::after, .job__item:nth-child(4n)::before {
+    display: none;
+  }
+  .faq__items {
+    flex-direction: column;
+    gap: 0;
+  }
+  .faq__item {
     width: 100%;
   }
 }
@@ -2537,6 +2578,17 @@ html {
     width: 100%;
     justify-content: center;
   }
+  .absolut__blocks {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 10px;
+  }
+  .absolut__text {
+    font-size: 22px;
+  }
+  .absolut__subtitle {
+    font-size: 16px;
+  }
   .whom__card {
     max-width: 100%;
   }
@@ -2558,6 +2610,48 @@ html {
     flex-direction: column;
     align-items: flex-start;
   }
+  .difference__card-elementor {
+    padding: 24px 20px;
+  }
+  .difference__card-text {
+    font-size: 28px;
+  }
+  .job__title {
+    font-size: 30px;
+  }
+  .job__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding-left: 10px;
+  }
+  .job__item:nth-child(2n)::after, .job__item:nth-child(2n)::before {
+    display: none;
+  }
+  .job__item:not(:last-child)::after {
+    top: 18px;
+    left: 48px;
+  }
+  .job__item:not(:last-child)::before {
+    top: 13px;
+    right: -12px;
+    width: 10px;
+    height: 10px;
+  }
+  .job__number {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .job__item-title {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .job__item-text {
+    max-width: none;
+    font-size: 12px;
+    line-height: 1.4;
+  }
   .necessary__block {
     flex-direction: column;
     padding: 24px 20px;
@@ -2567,9 +2661,27 @@ html {
     align-items: stretch;
     width: 100%;
   }
+  .faq__container {
+    padding: 40px 0;
+  }
+  .faq__title {
+    font-size: 30px;
+    margin-bottom: 28px;
+  }
   .faq__items {
     flex-direction: column;
-    gap: 16px;
+    gap: 0;
+  }
+  .faq__question {
+    padding: 20px 18px;
+  }
+  .faq__question-title {
+    font-size: 18px;
+  }
+  .faq__question-plus {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
   }
 }
 @media (max-width: 530px) {
@@ -2580,6 +2692,12 @@ html {
   .service-hero__description {
     font-size: 15px;
   }
+  .absolut__text {
+    font-size: 18px;
+  }
+  .absolut__variants {
+    padding: 12px 14px;
+  }
   .whom__title,
   .package__title,
   .choice__title,
@@ -2588,5 +2706,14 @@ html {
   .faq__title,
   .necessary__title {
     font-size: 26px;
+  }
+  .faq__question {
+    padding: 16px 14px;
+  }
+  .faq__question-title {
+    font-size: 16px;
+  }
+  .faq__question.is-open .faq__question-text {
+    font-size: 14px;
   }
 }
