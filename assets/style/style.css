@@ -2496,3 +2496,97 @@ html {
     min-height: 0;
   }
 }
+@media (max-width: 976px) {
+  .service-hero__container {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .service-hero__left, .service-hero__right {
+    width: 100%;
+  }
+  .package__list {
+    flex-direction: column;
+    align-items: center;
+    row-gap: 16px;
+  }
+  .package__card {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+@media (max-width: 775px) {
+  .service-hero {
+    padding: 40px 0;
+  }
+  .service-hero__container {
+    padding-top: 20px;
+  }
+  .service-hero__title {
+    font-size: 34px;
+  }
+  .service-hero__description {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .service-hero__connect {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .service-hero__telegram-btn, .service-hero__btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .whom__card {
+    max-width: 100%;
+  }
+  .package__card {
+    flex-direction: column;
+    align-items: flex-start;
+    column-gap: 0;
+    gap: 12px;
+    padding: 20px;
+  }
+  .choice__list {
+    gap: 16px;
+  }
+  .choice__card {
+    max-width: 100%;
+    width: 100%;
+  }
+  .difference__wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .necessary__block {
+    flex-direction: column;
+    padding: 24px 20px;
+  }
+  .necessary__right {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .faq__items {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+@media (max-width: 530px) {
+  .service-hero__title {
+    font-size: 28px;
+    letter-spacing: -0.03em;
+  }
+  .service-hero__description {
+    font-size: 15px;
+  }
+  .whom__title,
+  .package__title,
+  .choice__title,
+  .difference__title,
+  .job__title,
+  .faq__title,
+  .necessary__title {
+    font-size: 26px;
+  }
+}

@@ -3202,5 +3202,140 @@ html {
 // =============================================================================
 // АДАПТИВ: СТРАНИЦЫ УСЛУГ
 // =============================================================================
-// Пока используются общие адаптивы header/footer из блока выше.
-// При необходимости добавить media-запросы для .service-hero, .package и т.д.
+
+@media (max-width: 976px) {
+  .service-hero {
+    &__container {
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    &__left,
+    &__right {
+      width: 100%;
+    }
+  }
+
+  .package {
+    &__list {
+      flex-direction: column;
+      align-items: center;
+      row-gap: 16px;
+    }
+
+    &__card {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 775px) {
+  .service-hero {
+    padding: 40px 0;
+
+    &__container {
+      padding-top: 20px;
+    }
+
+    &__title {
+      font-size: 34px;
+    }
+
+    &__description {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    &__connect {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    &__telegram-btn,
+    &__btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .whom {
+    &__card {
+      max-width: 100%;
+    }
+  }
+
+  .package {
+    &__card {
+      flex-direction: column;
+      align-items: flex-start;
+      column-gap: 0;
+      gap: 12px;
+      padding: 20px;
+    }
+  }
+
+  .choice {
+    &__list {
+      gap: 16px;
+    }
+
+    &__card {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+
+  .difference {
+    &__wrap {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .necessary {
+    &__block {
+      flex-direction: column;
+      padding: 24px 20px;
+    }
+
+    &__right {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
+  }
+
+  .faq {
+    &__items {
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+}
+
+@media (max-width: 530px) {
+  .service-hero {
+    &__title {
+      font-size: 28px;
+      letter-spacing: -0.03em;
+    }
+
+    &__description {
+      font-size: 15px;
+    }
+  }
+
+  .whom,
+  .package,
+  .choice,
+  .difference,
+  .job,
+  .faq,
+  .necessary {
+    &__title {
+      font-size: 26px;
+    }
+  }
+}
