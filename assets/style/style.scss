@@ -202,7 +202,7 @@ html {
 // =============================================================================
 
 .hero {
-  padding-top: 63px;
+  padding-top: 85px;
   &__container {
     justify-content: center;
     column-gap: 40px;
@@ -2383,10 +2383,6 @@ html {
 
 @media (max-width: 1060px) {
   .hero {
-    &__container {
-      gap: 20px;
-      flex-direction: column;
-    }
     &__left {
       max-width: 70%;
     }
@@ -2446,6 +2442,16 @@ html {
   .header {
     padding: 14px 20px;
 
+    &__logo {
+      position: relative;
+      z-index: 110;
+
+      a {
+        color: var(--color-text);
+        text-decoration: none;
+      }
+    }
+
     &__burger {
       display: flex;
       z-index: 110;
@@ -2498,6 +2504,9 @@ html {
 
       .header__block {
         display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
         position: fixed;
         left: 50%;
         bottom: 48px;
@@ -2507,9 +2516,14 @@ html {
       }
 
       .header__btn {
-        display: inline-flex;
-        width: 100%;
+        display: flex;
+        align-items: center;
         justify-content: center;
+        width: 100%;
+        min-height: 52px;
+        padding: 14px 28px;
+        font-size: 15px;
+        line-height: 1.1;
       }
     }
   }
@@ -2542,6 +2556,12 @@ html {
 }
 
 @media (max-width: 976px) {
+  .hero {
+    &__container {
+      gap: 20px;
+      flex-direction: column;
+    }
+  }
   .services {
     &__title {
       font-size: 30px;
@@ -2964,10 +2984,6 @@ html {
 }
 
 @media (max-width: 530px) {
-  .container {
-    padding: 0 16px;
-  }
-
   .header {
     &__logo {
       font-size: 22px;
