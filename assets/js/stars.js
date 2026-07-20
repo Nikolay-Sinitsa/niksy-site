@@ -84,19 +84,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
 const header = document.querySelector(".header");
 const headerBurger = document.querySelector(".header__burger");
+const headerOverlay = document.querySelector(".header__overlay");
 const headerNavLinks = document.querySelectorAll(".header__nav-link");
 
 function closeMenu() {
   header?.classList.remove("menu-open");
   headerBurger?.classList.remove("active");
   document.body.classList.remove("menu-open");
+  headerOverlay?.setAttribute("aria-hidden", "true");
 }
 
 headerBurger?.addEventListener("click", () => {
   const isOpen = header?.classList.toggle("menu-open");
   headerBurger.classList.toggle("active");
   document.body.classList.toggle("menu-open", Boolean(isOpen));
+  headerOverlay?.setAttribute("aria-hidden", isOpen ? "false" : "true");
 });
+
+headerOverlay?.addEventListener("click", closeMenu);
 
 headerNavLinks.forEach((link) => {
   link.addEventListener("click", closeMenu);
