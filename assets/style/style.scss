@@ -1331,6 +1331,10 @@ html {
     gap: 24px;
   }
 
+  &__form-fields.is-hidden {
+    display: none;
+  }
+
   &__form-field {
     display: flex;
     flex-direction: column;
@@ -1415,6 +1419,23 @@ html {
     background-repeat: no-repeat;
   }
 
+  &__form-status {
+    margin-top: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-text-soft);
+    text-align: center;
+
+    &--success {
+      color: #94b1fa;
+    }
+
+    &--error {
+      color: #f87171;
+    }
+  }
+
   &__form-btn {
     width: 100%;
     min-height: 58px;
@@ -1460,6 +1481,205 @@ html {
     color: var(--color-text);
     margin-bottom: 50px;
   }
+
+  &__success {
+    display: none;
+    text-align: center;
+    padding: 12px 0 4px;
+
+    &.is-visible {
+      display: block;
+    }
+  }
+
+  &__success-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-blue);
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+    color: #050912;
+  }
+
+  &__success-title {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    color: var(--color-text);
+    margin-bottom: 14px;
+  }
+
+  &__success-text {
+    max-width: 520px;
+    margin: 0 auto 28px;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--color-text-soft);
+  }
+}
+
+// =============================================================================
+// ORDER MODAL — форма заявки
+// =============================================================================
+
+.order-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 9, 18, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  &__dialog {
+    position: relative;
+    z-index: 1;
+    width: min(900px, 100%);
+    max-height: min(92vh, 920px);
+    overflow: auto;
+    padding: 34px;
+    border-radius: 25px;
+    background-color: #0c0f17;
+    border: 1px solid rgba(148, 177, 250, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 14px 34px rgba(0, 0, 0, 0.28),
+      var(--shadow-blue);
+    transform: translateY(16px) scale(0.98);
+    transition: transform 0.35s ease;
+
+    .order-modal.is-open & {
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  &__close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(148, 177, 250, 0.2);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--color-text);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      border-color 0.3s ease,
+      background 0.3s ease,
+      transform 0.3s ease;
+
+    &:hover {
+      border-color: rgba(148, 177, 250, 0.42);
+      background: rgba(255, 255, 255, 0.07);
+      transform: rotate(90deg);
+    }
+  }
+
+  &__title {
+    margin-bottom: 24px;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+    color: var(--color-text);
+  }
+
+  &__form-view.is-hidden,
+  &__success-view.is-hidden {
+    display: none;
+  }
+
+  &__success-view {
+    text-align: center;
+    padding: 18px 8px 8px;
+  }
+
+  &__success-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-blue);
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+    color: #050912;
+  }
+
+  &__success-title {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    color: var(--color-text);
+    margin-bottom: 14px;
+  }
+
+  &__success-text {
+    max-width: 520px;
+    margin: 0 auto 28px;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--color-text-soft);
+  }
+
+  .about__form {
+    max-width: none;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .about__title {
+    margin-bottom: 24px;
+  }
+}
+
+body.order-modal-open {
+  overflow: hidden;
 }
 
 // =============================================================================
@@ -2961,6 +3181,36 @@ html {
 
     &__form {
       padding: 24px 18px;
+    }
+
+    &__success-title {
+      font-size: 26px;
+    }
+
+    &__success-text {
+      font-size: 15px;
+    }
+  }
+
+  .order-modal {
+    padding: 12px;
+
+    &__dialog {
+      padding: 24px 18px;
+    }
+
+    &__title,
+    &__success-title {
+      font-size: 28px;
+    }
+
+    &__close {
+      top: 12px;
+      right: 12px;
+    }
+
+    .about__form-row {
+      grid-template-columns: 1fr;
     }
   }
 

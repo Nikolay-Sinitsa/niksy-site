@@ -55,7 +55,9 @@
             </ul>
           </nav>
           <div class="header__block">
-            <button class="header__btn">Обсудить проект</button>
+            <button class="header__btn order-trigger" type="button">
+              Обсудить проект
+            </button>
             <div class="header__socials">
               <a
                 rel="noopener noreferrer"
@@ -155,7 +157,9 @@
                     >Написать мне в Telegram</span
                   >
                 </a>
-                <button class="hero__btn">Оставить заявку</button>
+                <button class="hero__btn order-trigger" type="button">
+                  Оставить заявку
+                </button>
               </div>
             </div>
           </div>
@@ -709,7 +713,12 @@
                     <p class="prices__card-text">адаптив, чистая структура</p>
                   </div>
                 </div>
-                <button class="prices__card-btn">Заказать</button>
+                <button
+                  class="prices__card-btn order-trigger"
+                  type="button"
+                  data-service="html">
+                  Заказать
+                </button>
               </article>
 
               <article
@@ -758,7 +767,12 @@
                     </p>
                   </div>
                 </div>
-                <button class="prices__card-btn">Заказать</button>
+                <button
+                  class="prices__card-btn order-trigger"
+                  type="button"
+                  data-service="elementor">
+                  Заказать
+                </button>
               </article>
 
               <article
@@ -807,7 +821,12 @@
                     <p class="prices__card-text">Elementor, адаптив</p>
                   </div>
                 </div>
-                <button class="prices__card-btn">Заказать</button>
+                <button
+                  class="prices__card-btn order-trigger"
+                  type="button"
+                  data-service="wordpress">
+                  Заказать
+                </button>
               </article>
 
               <article
@@ -858,7 +877,12 @@
                     </p>
                   </div>
                 </div>
-                <button class="prices__card-btn">Заказать</button>
+                <button
+                  class="prices__card-btn order-trigger"
+                  type="button"
+                  data-service="woocommerce">
+                  Заказать
+                </button>
               </article>
 
               <article
@@ -905,7 +929,12 @@
                     <p class="prices__card-text">удобная админка WordPress</p>
                   </div>
                 </div>
-                <button class="prices__card-btn">Заказать</button>
+                <button
+                  class="prices__card-btn order-trigger"
+                  type="button"
+                  data-service="clean-wordpress">
+                  Заказать
+                </button>
               </article>
 
               <article
@@ -956,7 +985,12 @@
                     <p class="prices__card-text">современный frontend-проект</p>
                   </div>
                 </div>
-                <button class="prices__card-btn">Обсудить проект</button>
+                <button
+                  class="prices__card-btn order-trigger"
+                  type="button"
+                  data-service="react">
+                  Обсудить проект
+                </button>
               </article>
             </div>
             <div class="prices__options">
@@ -997,7 +1031,12 @@
                   </div>
                 </div>
 
-                <button class="prices__options-btn">Оставить запрос</button>
+                <button
+                  class="prices__options-btn order-trigger"
+                  type="button"
+                  data-service="budget">
+                  Оставить запрос
+                </button>
               </article>
             </div>
           </div>
@@ -1085,10 +1124,11 @@
           <div class="container about__container">
             <div class="about__top"></div>
             <div class="about__bottom">
-              <form class="about__form" action="#">
-                <h2 class="about__title will-type" data-aos="fade-up">
-                  Оставить заявку
-                </h2>
+              <form class="about__form" action="#" novalidate>
+                <div class="about__form-fields">
+                  <h2 class="about__title will-type" data-aos="fade-up">
+                    Оставить заявку
+                  </h2>
                 <div class="about__form-row">
                   <div class="about__form-field">
                     <label class="about__form-label" for="about-name"
@@ -1151,6 +1191,17 @@
                 <button class="about__form-btn" type="submit">
                   Отправить заявку
                 </button>
+                <p class="about__form-status" hidden></p>
+                </div>
+
+                <div class="about__success">
+                  <div class="about__success-icon" aria-hidden="true">✓</div>
+                  <h3 class="about__success-title">Заявка отправлена</h3>
+                  <p class="about__success-text">
+                    Спасибо! Я получу вашу заявку и свяжусь с вами в ближайшее
+                    время по указанному способу связи.
+                  </p>
+                </div>
               </form>
             </div>
           </div>
@@ -1227,9 +1278,16 @@
                       id="pages-count"
                       name="pages">
                       <option value="1">1 страница / лендинг</option>
-                      <option value="2-5">2–5 страниц</option>
-                      <option value="6-10">6–10 страниц</option>
-                      <option value="10+">Более 10 страниц</option>
+                      <option value="2">2 страницы</option>
+                      <option value="3">3 страницы</option>
+                      <option value="4">4 страницы</option>
+                      <option value="5">5 страниц</option>
+                      <option value="6">6 страниц</option>
+                      <option value="7">7 страниц</option>
+                      <option value="8">8 страниц</option>
+                      <option value="9">9 страниц</option>
+                      <option value="10">10 страниц</option>
+                      <option value="12">Более 10 страниц</option>
                     </select>
                   </div>
 
@@ -1390,22 +1448,22 @@
                 <div class="calculation__result-list">
                   <div class="calculation__result-row">
                     <span>Формат:</span>
-                    <strong>-</strong>
+                    <strong id="calc-result-format">—</strong>
                   </div>
 
                   <div class="calculation__result-row">
                     <span>Объём:</span>
-                    <strong>-</strong>
+                    <strong id="calc-result-volume">—</strong>
                   </div>
 
                   <div class="calculation__result-row">
                     <span>Стоимость:</span>
-                    <strong>-</strong>
+                    <strong id="calc-result-price">—</strong>
                   </div>
 
                   <div class="calculation__result-row">
                     <span>Контакт:</span>
-                    <strong>-</strong>
+                    <strong id="calc-result-contact">—</strong>
                   </div>
                 </div>
               </aside>
@@ -1460,6 +1518,8 @@
         });
       </script>
       <script src="./assets/js/stars.js"></script>
+      <script src="./assets/js/order-form.js"></script>
+      <script src="./assets/js/calculator.js"></script>
       <script src="./assets/js/typewriter.js"></script>
     </main>
   </body>
