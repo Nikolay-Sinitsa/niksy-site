@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+
+node_modules/
+.npm/
+
+*.log
+.env
+.env.*
+
+.sass-cache/
