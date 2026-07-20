@@ -2675,6 +2675,7 @@ html {
       padding: 22px 14px 20px 16px;
       display: flex;
       flex-direction: column;
+      justify-content: flex-start;
 
       &-absolute {
         right: 12px;
@@ -2686,8 +2687,8 @@ html {
       &-title {
         font-size: 17px;
         line-height: 1.25;
-        min-height: 64px;
-        margin-bottom: 10px;
+        min-height: 42px;
+        margin-bottom: 8px;
       }
 
       &-price {
@@ -2697,8 +2698,8 @@ html {
 
       &-point {
         flex: 1;
-        min-height: 72px;
-        margin-bottom: 12px;
+        min-height: 56px;
+        margin-bottom: 10px;
       }
 
       &-wrap {
@@ -3064,15 +3065,18 @@ html {
 
       &-title {
         font-size: 15px;
-        min-height: 56px;
+        min-height: 38px;
+        margin-bottom: 6px;
       }
 
       &-price {
         font-size: 24px;
+        margin-bottom: 6px;
       }
 
       &-point {
-        min-height: 64px;
+        min-height: 52px;
+        margin-bottom: 8px;
       }
 
       &-text {
@@ -3104,6 +3108,36 @@ html {
   .work__title,
   .about__title {
     font-size: 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .services {
+    &__list {
+      grid-template-columns: 1fr;
+      justify-content: stretch;
+    }
+
+    &__card {
+      max-width: none;
+    }
+  }
+
+  .prices {
+    &__list {
+      grid-template-columns: 1fr;
+    }
+
+    &__card {
+      &-title {
+        min-height: 0;
+      }
+
+      &-point {
+        flex: 0;
+        min-height: 0;
+      }
+    }
   }
 }
 

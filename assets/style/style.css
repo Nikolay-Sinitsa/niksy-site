@@ -2109,6 +2109,7 @@ html {
     padding: 22px 14px 20px 16px;
     display: flex;
     flex-direction: column;
+    justify-content: flex-start;
   }
   .prices__card-absolute {
     right: 12px;
@@ -2119,8 +2120,8 @@ html {
   .prices__card-title {
     font-size: 17px;
     line-height: 1.25;
-    min-height: 64px;
-    margin-bottom: 10px;
+    min-height: 42px;
+    margin-bottom: 8px;
   }
   .prices__card-price {
     font-size: 28px;
@@ -2128,8 +2129,8 @@ html {
   }
   .prices__card-point {
     flex: 1;
-    min-height: 72px;
-    margin-bottom: 12px;
+    min-height: 56px;
+    margin-bottom: 10px;
   }
   .prices__card-wrap {
     gap: 8px;
@@ -2395,13 +2396,16 @@ html {
   }
   .prices__card-title {
     font-size: 15px;
-    min-height: 56px;
+    min-height: 38px;
+    margin-bottom: 6px;
   }
   .prices__card-price {
     font-size: 24px;
+    margin-bottom: 6px;
   }
   .prices__card-point {
-    min-height: 64px;
+    min-height: 52px;
+    margin-bottom: 8px;
   }
   .prices__card-text {
     font-size: 12px;
@@ -2423,5 +2427,24 @@ html {
   .work__title,
   .about__title {
     font-size: 26px;
+  }
+}
+@media (max-width: 480px) {
+  .services__list {
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+  }
+  .services__card {
+    max-width: none;
+  }
+  .prices__list {
+    grid-template-columns: 1fr;
+  }
+  .prices__card-title {
+    min-height: 0;
+  }
+  .prices__card-point {
+    flex: 0;
+    min-height: 0;
   }
 }
