@@ -167,19 +167,23 @@
                 <div class="hero__container">
                   <div class="hero__left">
                     <img
-                      src="./assets/img/сайты под ключ.png"
-                      alt="Адаптивный сайт niksy.site на экране компьютера, планшета и телефона" />
+                      src="./assets/img/hero-photo.png"
+                      srcset="
+                        ./assets/img/hero-photo-md.png 532w,
+                        ./assets/img/hero-photo.png    799w
+                      "
+                      sizes="(max-width: 1200px) 320px, 420px"
+                      alt="Разработчик niksy.by за работой над сайтом" />
                   </div>
                   <div class="hero__right">
                     <h1 class="hero__title will-type">
-                      Создаю <span> сайты</span> под ключ для бизнеса, портфолио и
-                      онлайн-продаж
+                      Создаю <span> сайты</span> под ключ для бизнеса, портфолио
+                      и онлайн-продаж
                     </h1>
                     <p class="hero__description">
                       Лендинги, многостраничные сайты и магазины —
                       <span>чистый код, WordPress, WooCommerce и React</span>.
-                      Адаптив, понятная структура и
-                      <span>SEO-подготовка</span>.
+                      Адаптив, понятная структура и <span>SEO-подготовка</span>.
                     </p>
                     <div class="hero__connect">
                       <a
@@ -199,12 +203,15 @@
                               fill="currentColor" />
                           </svg>
                         </span>
-                        <span class="hero__telegram-text">Написать мне в Telegram</span>
+                        <span class="hero__telegram-text"
+                          >Написать мне в Telegram</span
+                        >
                       </a>
                       <button class="hero__btn order-trigger" type="button">
                         Оставить заявку
                       </button>
                     </div>
+                    <div class="hero__pagination-slot"></div>
                   </div>
                 </div>
               </div>
@@ -213,7 +220,12 @@
                 <div class="hero__container">
                   <div class="hero__left">
                     <img
-                      src="./assets/img/2.png"
+                      src="./assets/img/hero-photo.png"
+                      srcset="
+                        ./assets/img/hero-photo-md.png 532w,
+                        ./assets/img/hero-photo.png    799w
+                      "
+                      sizes="(max-width: 1200px) 320px, 420px"
                       alt="Сайт на чистом коде HTML, SCSS и JavaScript" />
                   </div>
                   <div class="hero__right">
@@ -221,8 +233,8 @@
                       Сайты на <span>чистом коде</span> HTML, SCSS и JavaScript
                     </h2>
                     <p class="hero__description">
-                      Лендинги и многостраничные сайты без лишнего кода.
-                      Быстро, адаптивно и с <span>SEO-подготовкой</span>.
+                      Лендинги и многостраничные сайты без лишнего кода. Быстро,
+                      адаптивно и с <span>SEO-подготовкой</span>.
                     </p>
                     <div class="hero__connect">
                       <a
@@ -242,12 +254,15 @@
                               fill="currentColor" />
                           </svg>
                         </span>
-                        <span class="hero__telegram-text">Написать мне в Telegram</span>
+                        <span class="hero__telegram-text"
+                          >Написать мне в Telegram</span
+                        >
                       </a>
                       <button class="hero__btn order-trigger" type="button">
                         Оставить заявку
                       </button>
                     </div>
+                    <div class="hero__pagination-slot"></div>
                   </div>
                 </div>
               </div>
@@ -256,7 +271,12 @@
                 <div class="hero__container">
                   <div class="hero__left">
                     <img
-                      src="./assets/img/сайты под ключ.png"
+                      src="./assets/img/hero-photo.png"
+                      srcset="
+                        ./assets/img/hero-photo-md.png 532w,
+                        ./assets/img/hero-photo.png    799w
+                      "
+                      sizes="(max-width: 1200px) 320px, 420px"
                       alt="WordPress, Elementor и React для вашего бизнеса" />
                   </div>
                   <div class="hero__right">
@@ -286,12 +306,15 @@
                               fill="currentColor" />
                           </svg>
                         </span>
-                        <span class="hero__telegram-text">Написать мне в Telegram</span>
+                        <span class="hero__telegram-text"
+                          >Написать мне в Telegram</span
+                        >
                       </a>
                       <button class="hero__btn order-trigger" type="button">
                         Оставить заявку
                       </button>
                     </div>
+                    <div class="hero__pagination-slot"></div>
                   </div>
                 </div>
               </div>
@@ -329,6 +352,11 @@
               class="services__card"
               data-aos="fade-up"
               data-aos-delay="0">
+                            <img
+                class="services__card-media"
+                src="./assets/img/service-html-scss-js.png"
+                alt="Чистый код HTML SCSS JS"
+                loading="lazy" />
               <div class="services__block">
                 <span class="services__card-icon"
                   ><svg
@@ -402,6 +430,11 @@
               class="services__card"
               data-aos="fade-up"
               data-aos-delay="100">
+                            <img
+                class="services__card-media"
+                src="./assets/img/service-elementor-landing.png"
+                alt="Elementor лендинг"
+                loading="lazy" />
               <div class="services__block">
                 <span class="services__card-icon"
                   ><svg
@@ -444,6 +477,11 @@
               class="services__card"
               data-aos="fade-up"
               data-aos-delay="200">
+                            <img
+                class="services__card-media"
+                src="./assets/img/service-wordpress-elementor.png"
+                alt="WordPress Elementor"
+                loading="lazy" />
               <div class="services__block">
                 <span class="services__card-icon"
                   ><svg
@@ -524,6 +562,11 @@
               class="services__card"
               data-aos="fade-up"
               data-aos-delay="300">
+                            <img
+                class="services__card-media"
+                src="./assets/img/service-woocommerce.png"
+                alt="WooCommerce магазин"
+                loading="lazy" />
               <div class="services__block">
                 <span class="services__card-icon"
                   ><svg
@@ -594,6 +637,11 @@
               class="services__card"
               data-aos="fade-up"
               data-aos-delay="400">
+                            <img
+                class="services__card-media"
+                src="./assets/img/service-clean-wordpress.png"
+                alt="Чистый код и WordPress"
+                loading="lazy" />
               <div class="services__block">
                 <span class="services__card-icon"
                   ><svg
@@ -681,6 +729,11 @@
               class="services__card"
               data-aos="fade-up"
               data-aos-delay="400">
+                            <img
+                class="services__card-media"
+                src="./assets/img/service-react-nextjs.png"
+                alt="React Next.js"
+                loading="lazy" />
               <div class="services__block">
                 <span class="services__card-icon"
                   ><svg
@@ -1319,8 +1372,8 @@
             class="calculation__description"
             data-aos="fade-up"
             data-aos-delay="100">
-            Выберите параметры — получите ориентировочную стоимость.
-            Итог зависит от задачи и <span>часто бывает ниже</span>.
+            Выберите параметры — получите ориентировочную стоимость. Итог
+            зависит от задачи и <span>часто бывает ниже</span>.
           </p>
           <div class="calculation__content">
             <form class="calculation__form" action="#">
@@ -1605,7 +1658,7 @@
       <script src="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.js"></script>
       <script>
         AOS.init({
-          duration: 400,
+          duration: 600,
           easing: "ease-out-cubic",
           once: true,
           offset: 80,

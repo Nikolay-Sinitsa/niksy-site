@@ -29,7 +29,12 @@
   --color-button: #041416;
   --color-accent: #5eead4;
 
-  --gradient-primary: linear-gradient(135deg, #5eead4 0%, #2dd4bf 55%, #14b8a6 100%);
+  --gradient-primary: linear-gradient(
+    135deg,
+    #5eead4 0%,
+    #2dd4bf 55%,
+    #14b8a6 100%
+  );
 
   --shadow-blue: 0px 0px 20px 4px rgba(45, 212, 191, 0.2);
 }
@@ -75,7 +80,9 @@ html {
   top: 0;
   z-index: 100;
   border-bottom: 1px solid var(--color-border);
-  background: rgba(6, 16, 18, 0.82);
+  background: rgba(6, 16, 18, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   box-shadow: var(--shadow-blue);
 
   &__container {
@@ -209,23 +216,38 @@ html {
 .hero {
   padding-top: 85px;
   &__container {
-    justify-content: center;
+    display: grid;
+    grid-template-columns: minmax(0, 420px) minmax(0, 620px);
     column-gap: 40px;
-    display: flex;
+    justify-content: center;
     align-items: center;
   }
   &__left {
-    max-width: 620px;
+    grid-column: 1;
+    grid-row: 1;
+    max-width: 420px;
     width: 100%;
-    flex: 0 1 620px;
+    flex: 0 1 420px;
 
     img {
       display: block;
       width: 100%;
       max-width: 100%;
-      height: 480px;
+      height: auto;
+      max-height: 640px;
       object-fit: contain;
-      object-position: center;
+      object-position: center center;
+      // лёгкое растворение — фото уже тёмное/teal, без квадратного кропа
+      -webkit-mask-image: radial-gradient(
+        ellipse 88% 86% at 50% 50%,
+        #000 62%,
+        transparent 88%
+      );
+      mask-image: radial-gradient(
+        ellipse 88% 86% at 50% 50%,
+        #000 62%,
+        transparent 88%
+      );
     }
   }
 
@@ -258,7 +280,11 @@ html {
     align-items: center;
     flex-wrap: wrap;
     gap: 16px;
-    padding: 10px 20px 20px 20px;
+    padding: 10px 0 0;
+  }
+
+  &__pagination-slot {
+    display: none;
   }
   &__telegram {
     &-btn {
@@ -321,6 +347,8 @@ html {
   }
 
   &__right {
+    grid-column: 2;
+    grid-row: 1;
     min-width: 0;
     flex: 1 1 420px;
     max-width: 620px;
@@ -340,7 +368,7 @@ html {
 
     .hero__container {
       width: 100%;
-      min-height: 480px;
+      min-height: 0;
     }
   }
 
@@ -384,7 +412,7 @@ html {
   }
 
   &-swiper__prev {
-    left: 0;
+    left: 20px;
 
     &::after {
       transform: translate(-30%, -50%) rotate(-135deg);
@@ -392,7 +420,7 @@ html {
   }
 
   &-swiper__next {
-    right: 0;
+    right: 20px;
   }
 
   &-swiper__pagination {
@@ -500,7 +528,21 @@ html {
     max-width: 480px;
     padding: 40px 20px;
     background-color: #0c0f17;
+    overflow: hidden;
+
+    &-media {
+      display: block;
+      width: calc(100% + 40px);
+      max-width: none;
+      height: 180px;
+      margin: -40px -20px 20px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 25px 25px 0 0;
+    }
+
     &-icon {
+      flex-shrink: 0;
       width: 56px;
       height: 56px;
       margin-bottom: 28px;
@@ -539,6 +581,14 @@ html {
       display: flex;
       align-items: center;
       padding: 10px 40px;
+
+      .services__card-media {
+        width: 220px;
+        height: 140px;
+        margin: 0 24px 0 0;
+        border-radius: 18px;
+        flex-shrink: 0;
+      }
     }
     &-wrap {
       display: flex;
@@ -1881,6 +1931,9 @@ body.order-modal-open {
 // =============================================================================
 
 .absolut {
+  left: -3px;
+  bottom: -17px;
+  position: absolute;
   margin: 0 auto;
   width: 710px;
   &__blocks {
@@ -1891,53 +1944,49 @@ body.order-modal-open {
   &__wrapper {
     display: flex;
     flex-direction: column;
-  }
-  &__variant {
-    display: flex;
-    padding: 8px 15px;
+    gap: 2px;
   }
 
   &__variants {
-    background: #3d7a7a40;
-    padding: 15px 20px;
-    border: 1px solid #ffffff;
-    border-radius: 12px;
     display: flex;
     align-items: center;
     column-gap: 14px;
+    box-sizing: border-box;
+    padding: 14px 18px;
+    background: #3d7a7a40;
+    border: 1px solid #ffffff;
+    border-radius: 12px;
   }
 
   &__subtitle {
-    inset: 0;
     display: block;
     max-width: 604px;
-    font-size: 21px;
+    margin: 0;
+    font-size: 16px;
     font-weight: 400;
-    line-height: 1.7;
+    line-height: 1.3;
     color: #7f7f7f;
   }
   &__text {
     font-family: "Syne Mono";
     max-width: 604px;
-    max-width: 604px;
-    font-size: 30px;
-    line-height: 1.7;
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.25;
     color: var(--color-text-soft);
   }
 }
 
 .service-hero {
   padding: 80px 5px;
-
   &__container {
     padding-top: 60px;
     justify-content: center;
     column-gap: 40px;
     display: flex;
-    align-items: center;
   }
   &__left {
-    width: 50%;
+    max-width: 550px;
     position: relative;
     img {
       max-width: 100%;
@@ -1974,6 +2023,7 @@ body.order-modal-open {
   &__connect {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 20px;
   }
   &__telegram {
@@ -2625,6 +2675,7 @@ body.order-modal-open {
   }
   &__tg {
     &-btn {
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -2656,6 +2707,7 @@ body.order-modal-open {
     }
   }
   &__btn {
+    flex-shrink: 0;
     font-size: 15px;
     font-weight: 700;
     line-height: 1.1;
@@ -2701,6 +2753,13 @@ body.order-modal-open {
       }
     }
   }
+  .necessary {
+    &__right {
+      gap: 20px;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+  }
 }
 
 @media (max-width: 1320px) {
@@ -2717,10 +2776,11 @@ body.order-modal-open {
 @media (max-width: 1200px) {
   .hero {
     &__left {
-      max-width: 400px;
+      max-width: 340px;
 
       img {
-        height: 360px;
+        height: auto;
+        max-height: 520px;
       }
     }
     &__title {
@@ -2733,7 +2793,7 @@ body.order-modal-open {
 
     &-swiper {
       .hero__container {
-        min-height: 360px;
+        min-height: 0;
       }
     }
 
@@ -2771,10 +2831,16 @@ body.order-modal-open {
 }
 
 @media (max-width: 1060px) {
+  .hero {
+    &__btn {
+      width: 100%;
+      max-width: 267.29px;
+    }
+  }
   .services {
     &__card {
       &--custom {
-        max-width: fit-content;
+        max-width: 700px;
         display: flex;
         flex-direction: column;
       }
@@ -2806,6 +2872,20 @@ body.order-modal-open {
     &__item-text {
       max-width: none;
       font-size: 13px;
+    }
+  }
+  .whom {
+    &__card {
+      padding: 20px;
+      max-width: 400px;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .differce {
+    &__card {
+      max-width: 330px;
     }
   }
 }
@@ -3041,6 +3121,12 @@ body.order-modal-open {
         gap: 20px;
         padding: 10px 24px;
 
+        .services__card-media {
+          width: 140px;
+          height: 96px;
+          margin: 0;
+        }
+
         .services__card-wrap {
           margin-bottom: 0;
           flex: 1;
@@ -3083,6 +3169,75 @@ body.order-modal-open {
       &-card {
         max-width: 749px;
       }
+    }
+  }
+
+  .necessary {
+    &__block {
+      column-gap: 24px;
+      padding: 32px 18px 32px 24px;
+      align-items: center;
+    }
+
+    &__left {
+      max-width: none;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    &__title {
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+
+    &__description {
+      font-size: 16px;
+      line-height: 1.55;
+      max-width: none;
+      margin-bottom: 0;
+    }
+
+    &__right {
+      flex-direction: column;
+      align-items: stretch;
+      flex-shrink: 0;
+      gap: 12px;
+      column-gap: 0;
+    }
+
+    &__tg-btn {
+      padding: 16px 18px;
+      font-size: 13px;
+      gap: 8px;
+    }
+
+    &__tg-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &__btn {
+      padding: 16px 22px;
+      font-size: 13px;
+    }
+  }
+}
+
+@media (max-width: 690px) {
+  .necessary {
+    &__block {
+      flex-direction: column;
+      row-gap: 20px;
+      column-gap: 0;
+      align-items: stretch;
+    }
+
+    &__right {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 12px;
     }
   }
 }
@@ -3156,21 +3311,27 @@ body.order-modal-open {
       }
     }
   }
+  .whom {
+    &__card {
+      max-width: 300px;
+    }
+  }
 }
 
 @media (max-width: 775px) {
   .hero {
     &__left {
-      max-width: 254px;
+      max-width: 260px;
 
       img {
-        height: 240px;
+        height: auto;
+        max-height: 400px;
       }
     }
 
     &-swiper {
       .hero__container {
-        min-height: 240px;
+        min-height: 0;
       }
     }
   }
@@ -3338,7 +3499,13 @@ body.order-modal-open {
   }
 }
 
-@media (max-width: 764px) {
+@media (max-width: 768px) {
+  .hero {
+    &__btn {
+      width: 100%;
+      max-width: 269px;
+    }
+  }
   .prices {
     &__options {
       &-card {
@@ -3352,13 +3519,13 @@ body.order-modal-open {
   }
 }
 
-@media (max-width: 720px) {
-  .services {
-    &__card {
-      max-width: 270px;
-    }
-  }
-}
+// @media (max-width: 720px) {
+//   .services {
+//     &__card {
+//       max-width: 270px;
+//     }
+//   }
+// }
 
 @media (max-width: 660px) {
   .about {
@@ -3384,6 +3551,139 @@ body.order-modal-open {
 }
 
 @media (max-width: 560px) {
+  .hero {
+    padding-top: 72px;
+
+    &__container {
+      display: grid;
+      grid-template-columns: minmax(120px, 42%) minmax(0, 1fr);
+      column-gap: 12px;
+      row-gap: 8px;
+      align-items: start;
+    }
+
+    &__left {
+      grid-column: 1;
+      grid-row: 1;
+      max-width: 170px;
+      width: 100%;
+      flex: none;
+      align-self: start;
+      margin: 0 0 48px;
+
+      img {
+        width: 100%;
+        height: 220px;
+        max-height: 220px;
+        object-fit: contain;
+        object-position: center top;
+      }
+    }
+
+    &__right {
+      grid-column: 2;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      align-self: start;
+      max-width: none;
+      padding: 0;
+      height: auto;
+      min-height: calc(20px + 220px);
+    }
+
+    &__title {
+      font-size: 18px;
+      line-height: 1.2;
+      max-width: 100%;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    &__description {
+      font-size: 12px;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    &__connect {
+      width: 100%;
+      flex: 0 0 auto;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding: 0;
+      margin: auto 0 8px;
+    }
+
+    &__pagination-slot {
+      display: block;
+      flex: 0 0 auto;
+      width: 100%;
+      min-height: 14px;
+      margin: 0;
+      padding: 0;
+    }
+
+    &__telegram-btn,
+    &__btn {
+      width: 100%;
+      max-width: none;
+      height: 42px;
+      min-height: 42px;
+      max-height: 42px;
+      flex: 0 0 42px;
+      box-sizing: border-box;
+      font-size: 12px;
+      padding: 0 12px;
+    }
+
+    &__telegram-text {
+      white-space: nowrap;
+    }
+
+    &-swiper {
+      padding: 8px 10px 16px;
+    }
+
+    // стрелки под фото
+    &-swiper__prev,
+    &-swiper__next {
+      top: calc(8px + 220px + 6px);
+      margin-top: 0;
+      width: 34px;
+      height: 34px;
+      transform: none;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    &-swiper__prev {
+      left: calc(10px + 85px - 40px);
+      right: auto;
+    }
+
+    &-swiper__next {
+      left: calc(10px + 85px + 6px);
+      right: auto;
+    }
+
+    &-swiper__pagination {
+      position: static !important;
+      width: auto !important;
+      margin: 0;
+      text-align: left;
+      bottom: auto !important;
+      left: auto !important;
+      transform: none !important;
+    }
+  }
+
   .work {
     &__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3462,7 +3762,7 @@ body.order-modal-open {
 
       &-title {
         font-size: 15px;
-        min-height: 38px;
+        min-height: 20px;
       }
 
       &-description {
@@ -3559,11 +3859,103 @@ body.order-modal-open {
       max-width: 200px;
     }
   }
+
+  .necessary {
+    &__block {
+      padding: 24px 14px;
+      row-gap: 16px;
+      border-radius: 20px;
+      margin-bottom: 40px;
+    }
+
+    &__title {
+      font-size: 22px;
+      margin-bottom: 12px;
+      letter-spacing: -0.03em;
+    }
+
+    &__description {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    &__right {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    &__tg-btn {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 12px;
+      gap: 6px;
+    }
+
+    &__tg-icon svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    &__btn {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 12px;
+    }
+  }
 }
 
 @media (max-width: 480px) {
-  .services {
-    &__card {
+  .hero {
+    &__container {
+      grid-template-columns: minmax(110px, 40%) minmax(0, 1fr);
+      column-gap: 10px;
+    }
+
+    &__left {
+      max-width: 150px;
+      margin-bottom: 44px;
+
+      img {
+        height: 200px;
+        max-height: 200px;
+      }
+    }
+
+    &__right {
+      min-height: calc(20px + 200px);
+    }
+
+    &__title {
+      font-size: 16px;
+    }
+
+    &__description {
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    &__telegram-btn,
+    &__btn {
+      height: 40px;
+      min-height: 40px;
+      max-height: 40px;
+      flex: 0 0 40px;
+    }
+
+    &-swiper__prev,
+    &-swiper__next {
+      top: calc(8px + 200px + 6px);
+      width: 32px;
+      height: 32px;
+    }
+
+    &-swiper__prev {
+      left: calc(10px + 75px - 36px);
+    }
+
+    &-swiper__next {
+      left: calc(10px + 75px + 4px);
     }
   }
 
@@ -3595,6 +3987,719 @@ body.order-modal-open {
 
 // =============================================================================
 // АДАПТИВ: СТРАНИЦЫ УСЛУГ
+// service-hero, absolut, whom, package, choice, difference, job, faq, necessary
+// Header/footer/бургер — общие, из адаптива главной
 // =============================================================================
-// Убран — оставляем только адаптив главной (блок выше).
-// Header/footer/бургер общие — в адаптиве главной.
+
+@media (max-width: 1160px) {
+  .header {
+    &__nav {
+      &-list {
+        gap: 14px;
+      }
+
+      &-link {
+        font-size: 16px;
+      }
+    }
+
+    &__logo {
+      font-size: 28px;
+    }
+  }
+
+  .faq {
+    &__items {
+      flex-direction: column;
+      column-gap: 0;
+    }
+
+    &__question {
+      padding: 22px 20px;
+      margin-bottom: 14px;
+
+      &-title {
+        font-size: 18px;
+      }
+
+      &-plus {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+      }
+    }
+  }
+
+  .absolut {
+    width: 100%;
+    max-width: 100%;
+    left: 0;
+    bottom: -12px;
+
+    &__blocks {
+      column-gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    &__variants {
+      padding: 10px 12px;
+      column-gap: 8px;
+    }
+
+    &__subtitle {
+      font-size: 14px;
+    }
+
+    &__text {
+      font-size: 18px;
+    }
+  }
+
+  .service-hero {
+    &__container {
+      column-gap: 28px;
+      align-items: center;
+    }
+
+    &__left {
+      max-width: 46%;
+      flex: 1 1 420px;
+    }
+
+    &__right {
+      width: auto;
+      flex: 1 1 380px;
+      min-width: 0;
+    }
+
+    &__title {
+      font-size: 42px;
+    }
+
+    &__description {
+      font-size: 18px;
+    }
+  }
+
+  .package {
+    &__list {
+      column-gap: 18px;
+    }
+
+    &__card {
+      column-gap: 28px;
+      padding: 16px 14px 14px 18px;
+      min-height: 0;
+
+      &-icon {
+        padding: 8px;
+        flex-shrink: 0;
+
+        svg {
+          width: 28px;
+          height: 28px;
+        }
+      }
+
+      &-title {
+        font-size: 20px;
+        margin-bottom: 8px;
+      }
+
+      &-description {
+        font-size: 15px;
+      }
+    }
+  }
+
+  .choice {
+    &__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      justify-items: stretch;
+    }
+
+    &__card {
+      max-width: none;
+      width: 100%;
+      min-height: 0;
+      padding: 18px;
+
+      &-icon {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 18px;
+
+        svg {
+          width: 30px;
+          height: 30px;
+        }
+      }
+
+      &-title {
+        font-size: 20px;
+      }
+
+      &-description {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .job {
+    &__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      padding-left: 16px;
+    }
+
+    &__item:nth-child(4n)::after,
+    &__item:nth-child(4n)::before {
+      display: none;
+    }
+
+    &__number {
+      width: 42px;
+      height: 42px;
+      font-size: 16px;
+    }
+
+    &__item-title {
+      font-size: 16px;
+    }
+
+    &__item-text {
+      max-width: none;
+      font-size: 13px;
+    }
+  }
+}
+
+@media (max-width: 1000px) {
+  .service-hero {
+    padding: 72px 12px 40px;
+
+    &__container {
+      column-gap: 20px;
+    }
+
+    &__left {
+      max-width: 44%;
+    }
+
+    &__title {
+      font-size: 34px;
+    }
+
+    &__description {
+      font-size: 16px;
+      line-height: 1.55;
+      margin-top: 16px;
+      margin-bottom: 18px;
+    }
+
+    &__connect {
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-start;
+    }
+
+    &__telegram-btn,
+    &__btn {
+      padding: 18px 22px;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+  }
+
+  .absolut {
+    &__variants {
+      padding: 8px 10px;
+    }
+
+    &__subtitle {
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    &__text {
+      font-size: 15px;
+      line-height: 1.2;
+    }
+  }
+
+  .package {
+    &__title {
+      font-size: 30px;
+    }
+
+    &__list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 14px;
+      row-gap: 0;
+    }
+
+    &__item {
+      gap: 12px;
+      min-width: 0;
+    }
+
+    &__card {
+      column-gap: 16px;
+      padding: 14px 12px;
+
+      &-icon {
+        padding: 6px;
+
+        svg {
+          width: 24px;
+          height: 24px;
+        }
+      }
+
+      &-title {
+        font-size: 17px;
+      }
+
+      &-description {
+        font-size: 13px;
+        line-height: 1.4;
+      }
+    }
+  }
+
+  .choice {
+    &__title {
+      font-size: 30px;
+    }
+
+    &__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      justify-items: stretch;
+    }
+
+    &__card {
+      max-width: none;
+      width: 100%;
+      min-height: 0;
+    }
+  }
+
+  .job {
+    &__title {
+      font-size: 30px;
+      margin-bottom: 28px;
+    }
+
+    &__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      padding-left: 12px;
+    }
+
+    &__item:nth-child(4n)::after,
+    &__item:nth-child(4n)::before {
+      display: none;
+    }
+
+    &__number {
+      width: 40px;
+      height: 40px;
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    &__item-title {
+      font-size: 16px;
+    }
+
+    &__item-text {
+      max-width: none;
+      font-size: 13px;
+    }
+  }
+
+  .faq {
+    &__title {
+      font-size: 30px;
+      margin-bottom: 28px;
+    }
+
+    &__items {
+      flex-direction: column;
+      column-gap: 0;
+    }
+
+    &__question {
+      padding: 22px 20px;
+      margin-bottom: 16px;
+    }
+  }
+}
+
+@media (max-width: 775px) {
+  .service-hero {
+    padding: 72px 12px 36px;
+
+    // сохраняем 2 колонки: картинка слева, текст справа
+    &__container {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      column-gap: 16px;
+      row-gap: 0;
+      padding-top: 36px;
+    }
+
+    &__left {
+      max-width: 42%;
+      width: 42%;
+      margin: 0;
+      flex: 0 1 42%;
+    }
+
+    &__right {
+      width: auto;
+      flex: 1 1 0;
+      min-width: 0;
+      text-align: left;
+    }
+
+    &__title {
+      font-size: 26px;
+      max-width: none;
+      line-height: 1.15;
+    }
+
+    &__description {
+      max-width: none;
+      font-size: 14px;
+      line-height: 1.45;
+      margin-top: 12px;
+      margin-bottom: 14px;
+    }
+
+    &__connect {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    &__telegram-btn,
+    &__btn {
+      padding: 14px 16px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+  }
+
+  .absolut {
+    bottom: -10px;
+
+    &__blocks {
+      justify-content: center;
+    }
+  }
+
+  .package {
+    &__list {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    &__card {
+      max-width: none;
+      width: 100%;
+      column-gap: 18px;
+    }
+  }
+
+  .choice {
+    &__card {
+      &-icon {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 14px;
+
+        svg {
+          width: 26px;
+          height: 26px;
+        }
+      }
+    }
+  }
+
+  .job {
+    &__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      padding-left: 10px;
+    }
+
+    &__item:not(:last-child)::after {
+      top: 18px;
+      left: 48px;
+    }
+
+    &__item:not(:last-child)::before {
+      top: 13px;
+      right: -12px;
+      width: 10px;
+      height: 10px;
+    }
+
+    &__number {
+      width: 36px;
+      height: 36px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    &__item-title {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    &__item-text {
+      font-size: 12px;
+      line-height: 1.4;
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  .service-hero {
+    padding: 72px 10px 28px;
+
+    // как на главной: фото слева, текст справа
+    &__container {
+      display: grid;
+      grid-template-columns: minmax(120px, 42%) minmax(0, 1fr);
+      flex-direction: unset;
+      column-gap: 12px;
+      row-gap: 12px;
+      align-items: start;
+      padding-top: 24px;
+    }
+
+    &__left {
+      grid-column: 1;
+      grid-row: 1;
+      max-width: 170px;
+      width: 100%;
+      margin: 0;
+    }
+
+    &__right {
+      grid-column: 2;
+      grid-row: 1;
+      width: auto;
+    }
+
+    &__title {
+      font-size: 18px;
+      line-height: 1.2;
+      margin-top: 12px;
+    }
+
+    &__description {
+      font-size: 12px;
+      line-height: 1.4;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    &__connect {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    &__telegram-btn,
+    &__btn {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+  }
+
+  .absolut {
+    position: static;
+    margin-top: 10px;
+    width: 100%;
+
+    &__blocks {
+      flex-direction: column;
+      row-gap: 8px;
+      align-items: stretch;
+    }
+
+    &__variants {
+      width: 100%;
+      justify-content: flex-start;
+    }
+  }
+
+  .package {
+    padding: 16px 10px 32px;
+
+    &__title {
+      font-size: 26px;
+    }
+
+    &__card {
+      column-gap: 12px;
+      padding: 12px 10px;
+
+      &-icon {
+        padding: 6px;
+
+        svg {
+          width: 20px;
+          height: 20px;
+        }
+      }
+
+      &-title {
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+
+      &-description {
+        font-size: 12px;
+      }
+    }
+  }
+
+  .choice {
+    padding: 32px 0;
+
+    &__title {
+      font-size: 26px;
+    }
+
+    &__list {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    &__card {
+      &-icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 12px;
+
+        svg {
+          width: 22px;
+          height: 22px;
+        }
+      }
+
+      &-title {
+        font-size: 18px;
+      }
+
+      &-description {
+        font-size: 13px;
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .job {
+    padding: 24px 0 40px;
+
+    &__title {
+      font-size: 26px;
+      margin-bottom: 22px;
+    }
+
+    &__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 10px;
+      padding-left: 8px;
+    }
+
+    &__item:nth-child(2n)::after,
+    &__item:nth-child(2n)::before {
+      display: none;
+    }
+
+    &__item:not(:last-child)::after {
+      top: 16px;
+      left: 42px;
+    }
+
+    &__item:not(:last-child)::before {
+      top: 11px;
+      right: -10px;
+    }
+
+    &__number {
+      width: 34px;
+      height: 34px;
+      font-size: 13px;
+    }
+
+    &__item-title {
+      font-size: 13px;
+    }
+
+    &__item-text {
+      font-size: 11px;
+    }
+  }
+
+  .faq {
+    &__container {
+      padding: 40px 0;
+    }
+
+    &__title {
+      font-size: 26px;
+      margin-bottom: 22px;
+    }
+
+    &__question {
+      padding: 18px 14px;
+      border-radius: 18px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .service-hero {
+    &__container {
+      grid-template-columns: minmax(110px, 40%) minmax(0, 1fr);
+      column-gap: 10px;
+    }
+
+    &__left {
+      max-width: 150px;
+    }
+
+    &__title {
+      font-size: 16px;
+    }
+
+    &__description {
+      font-size: 11px;
+    }
+  }
+
+  .package {
+    &__card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      column-gap: 0;
+    }
+  }
+}
