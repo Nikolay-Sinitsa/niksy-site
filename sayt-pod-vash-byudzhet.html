@@ -3,6 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta
+      name="description"
+      content="Недорогой сайт под ключ в Беларуси: WordPress или HTML/CSS/JS, форма заявки, адаптив и базовая SEO-настройка. Прозрачная цена и быстрый запуск." />
+    <link rel="canonical" href="https://niksy.by/sayt-pod-vash-byudzhet.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="niksy.by" />
+    <meta
+      property="og:title"
+      content="Сайт под ваш бюджет от 90$ — niksy.by" />
+    <meta
+      property="og:description"
+      content="Недорогой сайт под ключ в Беларуси: WordPress или HTML/CSS/JS, форма заявки, адаптив и базовая SEO-настройка. Прозрачная цена и быстрый запуск." />
+    <meta property="og:url" content="https://niksy.by/sayt-pod-vash-byudzhet.html" />
+    <meta property="og:image" content="https://niksy.by/assets/img/2.png" />
+    <title>Сайт под ваш бюджет от 90$ — niksy.by</title>
 <link href="./assets/style/_reset.css" rel="stylesheet" />
     <link href="./assets/style/_font-styles.css" rel="stylesheet" />
     <link href="./assets/style/style.css" rel="stylesheet" />
@@ -45,7 +61,12 @@
             </ul>
           </nav>
           <div class="header__block">
-            <button class="header__btn">Обсудить проект</button>
+            <button
+              class="header__btn order-trigger"
+              type="button"
+              data-service="budget">
+              Обсудить проект
+            </button>
             <div class="header__socials">
               <a
                 aria-label="Написать в Instagram"
@@ -227,7 +248,12 @@
                   >Написать мне в Telegram</span
                 >
               </a>
-              <button class="service-hero__btn">Оставить заявку</button>
+              <button
+                class="service-hero__btn order-trigger"
+                type="button"
+                data-service="budget">
+                Оставить заявку
+              </button>
             </div>
           </div>
         </div>
@@ -1032,7 +1058,12 @@
                 </span>
                 <span class="necessary__text">Написать мне в Telegram</span>
               </a>
-              <button class="necessary__btn">Оставить заявку</button>
+              <button
+                class="necessary__btn order-trigger"
+                type="button"
+                data-service="budget">
+                Оставить заявку
+              </button>
             </div>
           </div>
         </div>
@@ -1052,13 +1083,13 @@
               <h4 class="footer__title" data-aos="fade-up">Навигация</h4>
               <ul class="footer__list">
                 <li class="footer__item">
-                  <a class="footer__link" href="">Услуги</a>
+                  <a class="footer__link" href="index.html#uslugi">Услуги</a>
                 </li>
                 <li class="footer__item">
-                  <a class="footer__link" href="">Цены</a>
+                  <a class="footer__link" href="index.html#price">Цены</a>
                 </li>
                 <li class="footer__item">
-                  <a class="footer__link" href="">Калькулятор</a>
+                  <a class="footer__link" href="index.html#calk">Калькулятор</a>
                 </li>
               </ul>
             </div>
@@ -1076,13 +1107,14 @@
       <script src="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.js"></script>
       <script>
         AOS.init({
-          duration: 700,
+          duration: 400,
           easing: "ease-out-cubic",
           once: true,
           offset: 80,
         });
       </script>
       <script src="./assets/js/stars.js"></script>
+      <script src="./assets/js/order-form.js"></script>
       <script src="./assets/js/typewriter.js"></script>
     </main>
   </body>

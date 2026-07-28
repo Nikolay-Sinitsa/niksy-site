@@ -55,7 +55,9 @@
             </ul>
           </nav>
           <div class="header__block">
-            <button class="header__btn">Обсудить проект</button>
+            <button class="header__btn order-trigger" type="button" data-service="html">
+              Обсудить проект
+            </button>
             <div class="header__socials">
               <a
                 rel="noopener noreferrer"
@@ -240,7 +242,12 @@
                   >Написать мне в Telegram</span
                 >
               </a>
-              <button class="service-hero__btn">Оставить заявку</button>
+              <button
+                class="service-hero__btn order-trigger"
+                type="button"
+                data-service="html">
+                Оставить заявку
+              </button>
             </div>
           </div>
         </div>
@@ -511,7 +518,7 @@
                     </g></svg
                 ></span>
                 <div class="package__wrap">
-                  <h4 class="package__card-title">HTML-структура<</h4>
+                  <h4 class="package__card-title">HTML-структура</h4>
                   <p class="package__card-description">
                     Семантичная и чистая структура для лучшего SEO и поддержки.
                   </p>
@@ -766,7 +773,7 @@
               <h3 class="choice__card-title">Гибкий дизайн</h3>
               <p class="choice__card-description">
                 Полная свобода в реализации дизайна без ограничений
-                конструкторов вплоть до пиксели.
+                конструкторов вплоть до пикселя.
               </p>
             </article>
             <article
@@ -797,7 +804,7 @@
                     stroke-width="2"
                     stroke-linecap="round" /></svg
               ></span>
-              <h3 class="choice__card-title">Подконтрольный адамтив</h3>
+              <h3 class="choice__card-title">Подконтрольный адаптив</h3>
               <p class="choice__card-description">
                 Точная настройка всех состояний на любых устройствах и экранах.
               </p>
@@ -1106,7 +1113,7 @@
                       </g></svg
                   ></span>
                   <p class="difference__item-description">
-                    Удобная CMS и админ-панель, не сложная в изучении клиектом.
+                    Удобная CMS и админ-панель, несложная в изучении для клиента.
                   </p>
                 </div>
                 <div class="difference__item">
@@ -1443,7 +1450,12 @@
 
                 <span class="necessary__text">Написать мне в Telegram</span>
               </a>
-              <button class="necessary__btn">Оставить заявку</button>
+              <button
+                class="necessary__btn order-trigger"
+                type="button"
+                data-service="html">
+                Оставить заявку
+              </button>
             </div>
           </div>
         </div>
@@ -1463,13 +1475,13 @@
               <h4 class="footer__title" data-aos="fade-up">Навигация</h4>
               <ul class="footer__list">
                 <li class="footer__item">
-                  <a href="" class="footer__link">Услуги</a>
+                  <a href="index.html#uslugi" class="footer__link">Услуги</a>
                 </li>
                 <li class="footer__item">
-                  <a href="" class="footer__link">Цены</a>
+                  <a href="index.html#price" class="footer__link">Цены</a>
                 </li>
                 <li class="footer__item">
-                  <a href="" class="footer__link">Калькулятор</a>
+                  <a href="index.html#calk" class="footer__link">Калькулятор</a>
                 </li>
               </ul>
             </div>
@@ -1487,13 +1499,14 @@
       <script src="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.js"></script>
       <script>
         AOS.init({
-          duration: 700,
+          duration: 400,
           easing: "ease-out-cubic",
           once: true,
           offset: 80,
         });
       </script>
       <script src="./assets/js/stars.js"></script>
+      <script src="./assets/js/order-form.js"></script>
       <script src="./assets/js/typewriter.js"></script>
     </main>
   </body>
