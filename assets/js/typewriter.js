@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const TYPE_SPEED = 35; // мс между символами
-  const START_DELAY = 700; // ждём, пока отработает AOS fade-up на этом же элементе
+  const TYPE_SPEED = 15; // мс между символами
+  const START_DELAY = 400; // ждём, пока отработает AOS fade-up на этом же элементе
   const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (REDUCE_MOTION) {
